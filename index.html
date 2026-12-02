@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Spellforge">
+<meta name="theme-color" content="#07060a">
+<title>Spellforge Depths</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="safe"></div>
+<canvas id="game"></canvas>
+<canvas id="hud"></canvas>
+<div id="top">
+  <div id="bars">
+    <div class="bar hp"><i id="hpB"></i><span id="hpT"></span></div>
+    <div class="bar mp"><i id="mpB"></i><span id="mpT"></span></div>
+    <div class="bar xp"><i id="xpB"></i></div>
+    <div id="info"><b id="lvl">Lv 1</b><span id="floorL">Floor 1</span><span id="gold">0g</span></div>
+  </div>
+  <div id="menuBtns"><button data-open="bag">Bag<em hidden></em></button><button data-open="skills">Skills<em hidden></em></button><button data-open="hero">Hero<em hidden></em></button><button data-open="map">Map</button><button data-open="pause" aria-label="Pause">❚❚</button></div>
+</div>
+<canvas id="mini"></canvas>
+<div id="ver"></div>
+<div id="banner"><h2></h2><p></p></div>
+<div id="toast"></div>
+<div id="panel" hidden><div class="phead"><h2></h2><button class="x" aria-label="Close">✕</button></div><div class="pbody scroll"></div></div>
+<div id="screen" hidden></div>
+<script src="js/util.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/data.js"></script>
+<script src="js/items.js"></script>
+<script src="js/dungeon.js"></script>
+<script src="js/game.js"></script>
+<script src="js/render.js"></script>
+<script src="js/input.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+<script>
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  document.write('<script src="js/debug.js"><\/script>');
+}
+</script>
+</body>
+</html>
