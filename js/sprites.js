@@ -37,6 +37,22 @@ function buildSprites() {
   const x2 = rows => rows.flatMap(r => { const d = [...r].map(c => c + c).join(''); return [d, d]; });
   const boss2 = boss.slice(0, 13).concat(['.....aa..aa.....', '....bb....bb....', '...aaa....aaa...']);
   SPR.boss = [makeSprite(x2(boss), kP), makeSprite(x2(boss2), kP)];
+  // v0.2 bosses (drawn at 2x, like the Bone Warden)
+  const wP = { r: '#7a1a0c', R: '#c83a18', o: '#ff8a30', y: '#ffd040', k: '#200808', e: '#fff27a', c: '#ffcf60', C: '#ff7a20' };
+  const wyrm = ['......RRR.............', '.....RrrrR..RR........', '....RrekrrRRrrR.......', '...RrrrrrrrrrrrrR.....', '..RrryyrrrR.rrrrR.....', '.Rrr.ooo...RrrrR......', '..k..o.o...RrrrRRR....', '...........RrrrrrrRR..', '.........RRRrcCcrrrR..', '........RRrrcCCCcrrrR.', '.......RrrrrCcCcCrrrR.', '......RrrrrrrrrrrrrrR..', '.......RRRRRRRRRRRRR..'];
+  const wyrm2 = wyrm.slice(0, 11).concat(['.....RrrrrrrrrrrrrrR...', '......RRRRRRRRRRRRR...']);
+  SPR.wyrm = [makeSprite(x2(wyrm), wP), makeSprite(x2(wyrm2), wP)];
+  const lP = { c: '#bff4ff', b: '#e8e0c8', E: '#60e0ff', t: '#302838', P: '#2a4a7a', p: '#1a2a4a', G: '#60ffd0', o: '#9ff0ff', O: '#ffffff', k: '#c8c0a8' };
+  const lich = ['....c.c.c.....', '....ccccc.....', '...bbbbbbb....', '...bEbbbEb..o.', '...bbbtbbb.oOo', '....btttb...o.', '..PPPPPPPP..k.', '.PPpPPPPpPP.k.', 'PPpbPPPPPbpPk.', 'Pp.bPPGPPb.pk.', '...PPGGGPP..k.', '...PPPGPPP..k.', '...PPPPPPP..k.', '...PPpPpPP....', '....PpPpP.....', '.....p.p......'];
+  SPR.lich = [makeSprite(x2(lich), lP), makeSprite(x2(lich.slice(0, 14).concat(['....pPpPp.....', '......p.p.....'])), lP)];
+  const cP = { L: '#a0a0b0', s: '#7a7a88', D: '#4a4a58', C: '#60e0ff', c: '#ff9a30', O: '#fff0a0', m: '#4a8a3a' };
+  const col = ['......LLLLLL......', '.....LssssssD.....', '.....sCssssCs.....', '.....ssssmsss.....', '..LLL.ssssss.LLL..', '.LsssLLLLLLLLsssD.', 'LssssssssssssssssD', 'LsssDssscccsssDssD', 'LsssDsscOOcssDsssD', 'Lss.DssscccssD.ssD', 'Lss..ssssssss..ssD', '.DD..ssssssss..DD.', 'LLL..sssDDsss..LLL', 'LLL..sss..sss..LLL', '.....sss..sss.....', '....ssss..ssss....', '....sssD..sssD....', '...DDDDD..DDDDD...'];
+  SPR.colossus = [makeSprite(x2(col), cP), makeSprite(x2(col.slice(0, 14).concat(['....sss...sss.....', '...ssss...ssss....', '...sssD...sssD....', '..DDDDD...DDDDD...'])), cP)];
+  SPR.colossusClosed = makeSprite(x2(col.map(r => r.replace(/[cO]/g, 's'))), cP);
+  const mP = { g: '#3a6a3a', G: '#5a9a4a', s: '#f0c8a0', e: '#1a1020', y: '#ffd84a', b: '#8a6a3a', B: '#5a4020' };
+  SPR.merchant = makeSprite(['...gggg...', '..gGGGGg..', '.gGssssGg.', '.g.sese.g.', '...ssss...', '..gyyyyg..', '.gggggggbb', '.gGgggggbB', '.gGgggg.bb', '.gGgggg...', '..gggggg..', '..b....b..'], mP);
+  SPR.shelf = makeSprite(['DDDDDDDD', 'DrbgDyrD', 'DDDDDDDD', 'DbyrDgbD', 'DDDDDDDD', 'D......D', 'DDDDDDDD'], { D: '#5a3a1a', r: '#a03030', b: '#3050a0', g: '#40804a', y: '#c0a040' });
+  SPR.chest = makeSprite(['.DDDDDD.', 'DLLLLLLD', 'DyyyyyyD', 'DLLyYLLD', 'DLLLLLLD', 'DDDDDDDD'], { D: '#4a2a10', L: '#8a5a2a', y: '#c8a040', Y: '#ffe070' });
   SPR.crate = makeSprite(['DDDDDDDD', 'DLLLLLLD', 'DLDLLDLD', 'DLLDDLLD', 'DLLDDLLD', 'DLDLLDLD', 'DLLLLLLD', 'DDDDDDDD'], { D: '#5a3a1a', L: '#9a6a32' });
   SPR.barrel = makeSprite(['.BBBBB.', 'rrrrrrr', 'rrrYrrr', 'rrYYYrr', 'BBBBBBB', 'rrrrrrr', 'rrrrrrr', '.BBBBB.'], { B: '#303030', r: '#b03020', Y: '#ffd040' });
   const iP = { o: '#9ff0ff', w: '#b07a40', h: '#7a5ad0', y: '#e8c040', r: '#4a6be0', g: '#40e080', G: '#20a050' };

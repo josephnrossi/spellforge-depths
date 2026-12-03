@@ -1,5 +1,5 @@
 'use strict';
-const OF_WORD = { fireDmg: 'Embers', frostDmg: 'Frost', lightDmg: 'Storms', arcaneDmg: 'Sorcery', spellDmg: 'Power', castSpeed: 'Haste', manaRegen: 'Flow', maxMana: 'the Mind', maxLife: 'Life', chainChance: 'Arcing', lifeSteal: 'the Leech', spellLevel: 'Mastery', crit: 'Precision', moveSpeed: 'Swiftness', armor: 'Warding', int: 'Intellect', vit: 'Vigor', dex: 'Grace' };
+const OF_WORD = { fireDmg: 'Embers', frostDmg: 'Frost', lightDmg: 'Storms', arcaneDmg: 'Sorcery', spellDmg: 'Power', castSpeed: 'Haste', manaRegen: 'Flow', maxMana: 'the Mind', maxLife: 'Life', chainChance: 'Arcing', lifeSteal: 'the Leech', spellLevel: 'Mastery', crit: 'Precision', moveSpeed: 'Swiftness', armor: 'Warding', int: 'Intellect', vit: 'Vigor', dex: 'Grace', partPower: 'Maiming', headDmg: 'the Headsman' };
 const RARE_A = ['Doom', 'Grim', 'Storm', 'Soul', 'Dusk', 'Rune', 'Ash', 'Star', 'Blood', 'Wraith', 'Hex', 'Night'];
 const RARE_B = { staff: ['Bite', 'Call', 'Branch', 'Song'], hat: ['Crest', 'Veil', 'Peak', 'Gaze'], robe: ['Shroud', 'Wrap', 'Mantle', 'Weave'], ring: ['Coil', 'Loop', 'Knot', 'Spiral'], amulet: ['Mark', 'Eye', 'Heart', 'Ward'] };
 let itemSeq = 1;
@@ -43,3 +43,13 @@ function compareItems(item, eq) {
   return out.sort((a, b) => b[1] - a[1]);
 }
 function itemValue(it) { return Math.round((1 + it.ilvl) * { common: 2, magic: 6, rare: 15, legendary: 40 }[it.rarity]); }
+// Reroll the affixes of an item: same slot, base, rarity and item level (a legendary keeps its power and name).
+function rerollItem(it) {
+  let n;
+  for (let k = 0; k < 6; k++) { n = makeItem(it.ilvl, { slot: it.slot, rarity: it.rarity }); if (n.base === it.base) break; }
+  n.base = it.base; if (it.rarity === 'common' || it.rarity === 'legendary') n.name = it.name;
+  if (it.rarity === 'magic') n.name = it.base + ' of ' + (n.aff[0] ? OF_WORD[n.aff[0][0]] : 'Fortune');
+  n.imp = { ...it.imp }; const stats = { ...it.imp }; for (const [k, v] of n.aff) stats[k] = (stats[k] || 0) + v; n.stats = stats;
+  n.rerolls = (it.rerolls || 0) + 1; n.id = it.id; return n;
+}
+const rerollCost = it => Math.round(itemValue(it) * 1.2 * (1 + 0.5 * (it.rerolls || 0)));
